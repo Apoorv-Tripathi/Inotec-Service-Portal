@@ -145,7 +145,7 @@ export default function App() {
                 INOTEC
               </div>
               <div style={{ color: "rgba(255,255,255,0.38)", fontSize: 10, letterSpacing: 0.3 }}>
-                Innovative Technologies Pvt. Ltd.
+                Inovative Technologies Int. Pvt. Ltd.
               </div>
             </div>
             <div style={{ width: 1, height: 28, background: "rgba(255,255,255,0.1)", margin: "0 10px" }} />
@@ -184,7 +184,7 @@ export default function App() {
               color: C.white, fontSize: 34, fontWeight: 800,
               lineHeight: 1.2, letterSpacing: -0.8, marginBottom: 14
             }}>
-              Innovative Technologies Private Limited<br />
+              Inovative Technologies International Private Limited<br />
               <span style={{ color: "rgba(255,255,255,0.45)", fontSize: 22, fontWeight: 500, letterSpacing: 0 }}>
                 Complaint & Calibration Management System
               </span>
@@ -542,7 +542,7 @@ export default function App() {
           display: "flex", justifyContent: "space-between", alignItems: "center"
         }}>
           <span style={{ fontSize: 11, color: C.muted }}>
-            © 2025 Innovative Technologies Private Limited · All rights reserved
+            © 2025 Inovative Technologies International Private Limited · All rights reserved
           </span>
           <div style={{ display: "flex", gap: 20 }}>
             {["support@inotec.co.in", "www.inotec.co.in", "+91-9453245747"].map(t => (

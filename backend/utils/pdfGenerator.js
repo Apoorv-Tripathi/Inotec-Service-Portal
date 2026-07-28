@@ -540,7 +540,7 @@ async function generateCertificatePDF(certificate) {
                 <div class="header-logo">
                   ${inotecLogo
                     ? `<img src="${inotecLogo}" alt="Company Logo">`
-                    : `<div><div class="logo-fallback-mark">INOTEC</div><div class="logo-fallback-sub">INNOVATIVE TECHNOLOGIES</div></div>`}
+                    : `<div><div class="logo-fallback-mark">INOTEC</div><div class="logo-fallback-sub">INOVATIVE TECHNOLOGIES INTERNATIONAL PRIVATE LIMITED</div></div>`}
                 </div>
                 <div class="header-title">
                   <div class="cert-name">Calibration Certificate</div>
