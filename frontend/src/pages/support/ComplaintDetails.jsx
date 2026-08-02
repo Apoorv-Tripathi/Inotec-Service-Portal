@@ -39,7 +39,7 @@ const ComplaintDetails = () => {
       .cd-shell { min-height: 100vh; background: #F4F6FA; font-family: 'Inter', sans-serif; }
 
       .cd-topstrip {
-        background: #071529; height: 36px; display: flex; align-items: center;
+        background: #16171B; height: 36px; display: flex; align-items: center;
         justify-content: space-between; padding: 0 40px; border-bottom: 1px solid #ffffff0f;
       }
       .cd-topstrip span { color: rgba(255,255,255,0.4); font-size: 11px; }
@@ -48,7 +48,7 @@ const ComplaintDetails = () => {
         background: #22C55E; box-shadow: 0 0 0 2px #22c55e30; margin-right: 6px;
       }
 
-      .cd-navbar { background: #0B1D3A; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .cd-navbar { background: #16171B; border-bottom: 1px solid rgba(255,255,255,0.07); }
       .cd-navbar-inner {
         max-width: 1080px; margin: 0 auto; padding: 14px 40px;
         display: flex; align-items: center; justify-content: space-between;
@@ -61,21 +61,21 @@ const ComplaintDetails = () => {
       .cd-back:hover { color: #fff; }
       .cd-brand { display: flex; align-items: center; gap: 12px; }
       .cd-brand-mark {
-        width: 34px; height: 34px; border-radius: 8px; background: #1A56DB;
+        width: 34px; height: 34px; border-radius: 8px; background: #E3A008;
         display: flex; align-items: center; justify-content: center;
         color: #fff; flex-shrink: 0;
       }
       .cd-brand-title { color: #fff; font-weight: 700; font-size: 15px; }
       .cd-brand-sub { color: rgba(255,255,255,0.38); font-size: 10px; letter-spacing: 0.3px; }
 
-      .cd-subbar { background: #0D2952; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .cd-subbar { background: #1E2024; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .cd-subbar-inner { max-width: 1080px; margin: 0 auto; padding: 9px 40px; }
       .cd-eyebrow {
         display: flex; align-items: center; gap: 10px;
         color: rgba(255,255,255,0.5); font-size: 11.5px; font-weight: 600;
         letter-spacing: 0.12em; text-transform: uppercase;
       }
-      .cd-eyebrow-bar { width: 3px; height: 13px; background: #1A56DB; border-radius: 1px; }
+      .cd-eyebrow-bar { width: 3px; height: 13px; background: #E3A008; border-radius: 1px; }
 
       .cd-container { max-width: 1080px; margin: 0 auto; padding: 36px 40px 60px; }
 
@@ -84,7 +84,7 @@ const ComplaintDetails = () => {
         flex-direction: column; gap: 14px;
       }
       .cd-spinner {
-        width: 30px; height: 30px; border: 3px solid #E5EAF2; border-top-color: #1A56DB;
+        width: 30px; height: 30px; border: 3px solid #E5EAF2; border-top-color: #E3A008;
         border-radius: 50%; animation: cd-spin 0.7s linear infinite;
       }
       @keyframes cd-spin { to { transform: rotate(360deg); } }
@@ -113,7 +113,7 @@ const ComplaintDetails = () => {
       }
       .cd-info-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: #374151; font-size: 13.5px; }
       .cd-info-row:last-child { margin-bottom: 0; }
-      .cd-info-row svg { color: #1A56DB; flex-shrink: 0; }
+      .cd-info-row svg { color: #E3A008; flex-shrink: 0; }
       .cd-info-line { margin-bottom: 6px; font-size: 13.5px; color: #374151; }
       .cd-info-line strong { color: #0F172A; font-weight: 600; }
 
@@ -123,14 +123,14 @@ const ComplaintDetails = () => {
       }
       .cd-badge-danger { background: #FEF3F2; color: #B42318; border-color: #FECDCA; }
       .cd-badge-warning { background: #FFFAEB; color: #B54708; border-color: #FEDF89; }
-      .cd-badge-info { background: #EAF8FF; color: #026AA2; border-color: #B9E6FE; }
+      .cd-badge-info { background: #EAF8FF; color: #B9840A; border-color: rgba(227,160,8,0.35); }
 
       .cd-desc-text { color: #374151; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; }
 
       .cd-timeline-item { display: flex; gap: 14px; margin-bottom: 20px; }
       .cd-timeline-item:last-child { margin-bottom: 0; }
       .cd-timeline-dot-wrap { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
-      .cd-timeline-dot { width: 11px; height: 11px; border-radius: 50%; background: #1A56DB; box-shadow: 0 0 0 3px #1A56DB22; flex-shrink: 0; }
+      .cd-timeline-dot { width: 11px; height: 11px; border-radius: 50%; background: #E3A008; box-shadow: 0 0 0 3px #E3A00822; flex-shrink: 0; }
       .cd-timeline-status { font-weight: 700; color: #0F172A; font-size: 13.5px; margin-bottom: 3px; }
       .cd-timeline-date { color: #6B7280; font-size: 12px; margin-bottom: 4px; }
       .cd-timeline-remarks { color: #374151; font-size: 13px; }

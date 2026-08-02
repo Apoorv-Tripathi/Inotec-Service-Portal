@@ -57,7 +57,7 @@ const ManageComplaints = () => {
 
         /* ---------- Top strip ---------- */
         .mc-topstrip {
-          background: #071529; height: 36px; display: flex; align-items: center;
+          background: #16171B; height: 36px; display: flex; align-items: center;
           justify-content: space-between; padding: 0 40px; border-bottom: 1px solid #ffffff0f;
         }
         .mc-topstrip span { color: rgba(255,255,255,0.4); font-size: 11px; }
@@ -67,7 +67,7 @@ const ManageComplaints = () => {
         }
 
         /* ---------- Top navigation ---------- */
-        .mc-navbar { background: #0B1D3A; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .mc-navbar { background: #16171B; border-bottom: 1px solid rgba(255,255,255,0.07); }
         .mc-navbar-inner {
           max-width: 1320px; margin: 0 auto; padding: 14px 40px;
           display: flex; align-items: center; justify-content: space-between;
@@ -80,21 +80,21 @@ const ManageComplaints = () => {
         .mc-back:hover { color: #fff; }
         .mc-brand { display: flex; align-items: center; gap: 12px; }
         .mc-brand-mark {
-          width: 34px; height: 34px; border-radius: 8px; background: #1A56DB;
+          width: 34px; height: 34px; border-radius: 8px; background: #E3A008;
           display: flex; align-items: center; justify-content: center;
           color: #fff; flex-shrink: 0;
         }
         .mc-brand-title { color: #fff; font-weight: 700; font-size: 15px; }
         .mc-brand-sub { color: rgba(255,255,255,0.38); font-size: 10px; letter-spacing: 0.3px; }
 
-        .mc-subbar { background: #0D2952; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .mc-subbar { background: #1E2024; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .mc-subbar-inner { max-width: 1320px; margin: 0 auto; padding: 9px 40px; }
         .mc-eyebrow {
           display: flex; align-items: center; gap: 10px;
           color: rgba(255,255,255,0.5); font-size: 11.5px; font-weight: 600;
           letter-spacing: 0.12em; text-transform: uppercase;
         }
-        .mc-eyebrow-bar { width: 3px; height: 13px; background: #1A56DB; border-radius: 1px; }
+        .mc-eyebrow-bar { width: 3px; height: 13px; background: #E3A008; border-radius: 1px; }
 
         /* ---------- Page body ---------- */
         .mc-container { max-width: 1320px; margin: 0 auto; padding: 36px 40px 56px; }
@@ -117,8 +117,8 @@ const ManageComplaints = () => {
           border: 1.5px solid #D1D9E6; background: #fff; color: #374151;
           transition: all .15s ease; cursor: pointer; font-family: inherit;
         }
-        .mc-chip:hover { border-color: #1A56DB; color: #1A56DB; }
-        .mc-chip.active { background: #1A56DB; border-color: #1A56DB; color: #fff; }
+        .mc-chip:hover { border-color: #E3A008; color: #E3A008; }
+        .mc-chip.active { background: #E3A008; border-color: #E3A008; color: #fff; }
 
         /* ---------- Table card ---------- */
         .mc-table-card { background: #FFFFFF; border: 1.5px solid #D1D9E6; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
@@ -144,19 +144,19 @@ const ManageComplaints = () => {
         }
         .mc-badge-danger { background: #FEF3F2; color: #B42318; border-color: #FECDCA; }
         .mc-badge-warning { background: #FFFAEB; color: #B54708; border-color: #FEDF89; }
-        .mc-badge-info { background: #EAF8FF; color: #026AA2; border-color: #B9E6FE; }
+        .mc-badge-info { background: #EAF8FF; color: #B9840A; border-color: rgba(227,160,8,0.35); }
 
         .mc-select {
           font-size: 13px; font-weight: 500; color: #374151;
           border: 1.5px solid #D1D9E6; border-radius: 6px;
           padding: 6px 10px; background: #fff; font-family: inherit; cursor: pointer;
         }
-        .mc-select:focus { outline: none; border-color: #1A56DB; box-shadow: 0 0 0 3px rgba(26,86,219,0.12); }
+        .mc-select:focus { outline: none; border-color: #E3A008; box-shadow: 0 0 0 3px rgba(227,160,8,0.12); }
 
         .mc-empty { text-align: center; padding: 56px 20px; color: #98a2b3; font-size: 14px; }
         .mc-spinner-wrap { display: flex; justify-content: center; padding: 56px 20px; }
         .mc-spinner {
-          width: 28px; height: 28px; border: 3px solid #E5EAF2; border-top-color: #1A56DB;
+          width: 28px; height: 28px; border: 3px solid #E5EAF2; border-top-color: #E3A008;
           border-radius: 50%; animation: mc-spin 0.7s linear infinite;
         }
         @keyframes mc-spin { to { transform: rotate(360deg); } }

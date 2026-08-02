@@ -4,10 +4,10 @@ import api from "../services/api";
 import { AuthContext } from "../context/AuthContext";
 
 const C = {
-  navy: "#0B1D3A",
-  navyDark: "#071529",
-  blue: "#1A56DB",
-  blueDark: "#1444B8",
+  navy: "#16171B",
+  navyDark: "#16171B",
+  blue: "#E3A008",
+  blueDark: "#B9840A",
   blueLight: "#EBF0FD",
   border: "#D1D9E6",
   borderLight: "#E8EDF5",
@@ -27,9 +27,9 @@ const css = `
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Inter', sans-serif; background: ${C.bg}; color: ${C.text}; }
   input { font-family: 'Inter', sans-serif; }
-  input:focus { outline: none; border-color: ${C.blue} !important; box-shadow: 0 0 0 3px rgba(26,86,219,0.12) !important; }
+  input:focus { outline: none; border-color: ${C.blue} !important; box-shadow: 0 0 0 3px rgba(227,160,8,0.12) !important; }
   button:hover { opacity: 0.93; }
-  .card-hover:hover { border-color: ${C.blue} !important; box-shadow: 0 0 0 3px rgba(26,86,219,0.1) !important; }
+  .card-hover:hover { border-color: ${C.blue} !important; box-shadow: 0 0 0 3px rgba(227,160,8,0.1) !important; }
 `;
 
 const Tag = ({ children, color = C.blue }) => (
@@ -162,7 +162,7 @@ export default function App() {
 
         {/* ═══════════════ HERO ═══════════════ */}
         <div style={{
-          background: `linear-gradient(155deg, ${C.navy} 0%, #0D2952 60%, #0F3070 100%)`,
+          background: `linear-gradient(155deg, ${C.navy} 0%, #1E2024 60%, #16171B 100%)`,
           padding: "56px 40px 52px", position: "relative", overflow: "hidden"
         }}>
           {/* Background grid pattern */}
@@ -248,7 +248,7 @@ export default function App() {
                 border: `1.5px solid ${active === "admin" ? C.blue : C.border}`,
                 borderRadius: 10, padding: "22px 24px",
                 cursor: "pointer", transition: "all 0.15s",
-                boxShadow: active === "admin" ? `0 0 0 3px rgba(26,86,219,0.1)` : "0 1px 3px rgba(0,0,0,0.05)"
+                boxShadow: active === "admin" ? `0 0 0 3px rgba(227,160,8,0.1)` : "0 1px 3px rgba(0,0,0,0.05)"
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
@@ -287,7 +287,7 @@ export default function App() {
                 border: `1.5px solid ${active === "op" ? C.blue : C.border}`,
                 borderRadius: 10, padding: "22px 24px",
                 cursor: "pointer", transition: "all 0.15s",
-                boxShadow: active === "op" ? `0 0 0 3px rgba(26,86,219,0.1)` : "0 1px 3px rgba(0,0,0,0.05)"
+                boxShadow: active === "op" ? `0 0 0 3px rgba(227,160,8,0.1)` : "0 1px 3px rgba(0,0,0,0.05)"
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>

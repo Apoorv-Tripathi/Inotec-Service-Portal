@@ -73,14 +73,14 @@ const Dashboard = () => {
       <style>{`
         .sd-shell { min-height: 100vh; background: #f4f5f7; font-feature-settings: "tnum"; }
 
-        .sd-navbar { background: #0d1526; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .sd-navbar { background: #16171B; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .sd-navbar-inner {
           max-width: 1320px; margin: 0 auto; padding: 14px 28px;
           display: flex; align-items: center; justify-content: space-between;
         }
         .sd-brand { display: flex; align-items: center; gap: 12px; }
         .sd-brand-mark {
-          width: 36px; height: 36px; border-radius: 8px; background: #3b5bfd;
+          width: 36px; height: 36px; border-radius: 8px; background: #E3A008;
           display: flex; align-items: center; justify-content: center;
           color: #fff; flex-shrink: 0;
         }
@@ -98,7 +98,7 @@ const Dashboard = () => {
         }
         .sd-logout:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.3); color: #fff; }
 
-        .sd-subbar { background: #131c30; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .sd-subbar { background: #1E2024; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .sd-subbar-inner {
           max-width: 1320px; margin: 0 auto; padding: 9px 28px;
           display: flex; align-items: center; justify-content: space-between;
@@ -108,7 +108,7 @@ const Dashboard = () => {
           color: #9aa3ba; font-size: 11.5px; font-weight: 600;
           letter-spacing: 0.12em; text-transform: uppercase;
         }
-        .sd-eyebrow-bar { width: 3px; height: 13px; background: #3b5bfd; display: inline-block; border-radius: 1px; }
+        .sd-eyebrow-bar { width: 3px; height: 13px; background: #E3A008; display: inline-block; border-radius: 1px; }
         .sd-subbar-date { color: #6b7488; font-size: 12px; }
 
         .sd-container { max-width: 1320px; margin: 0 auto; padding: 36px 28px 56px; }
@@ -121,11 +121,11 @@ const Dashboard = () => {
         }
         .sd-btn-primary {
           display: inline-flex; align-items: center; gap: 8px;
-          background: #3b5bfd; border: 1px solid #3b5bfd; color: #fff;
+          background: #E3A008; border: 1px solid #E3A008; color: #fff;
           font-size: 13.5px; font-weight: 600; padding: 10px 18px;
           border-radius: 7px; transition: all .15s ease;
         }
-        .sd-btn-primary:hover { background: #2f49d1; border-color: #2f49d1; }
+        .sd-btn-primary:hover { background: #B9840A; border-color: #B9840A; }
 
         .sd-stat-grid {
           display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px;
@@ -138,14 +138,14 @@ const Dashboard = () => {
           padding: 20px; position: relative; overflow: hidden;
         }
         .sd-stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
-        .sd-stat-card.tone-neutral::before { background: #3b5bfd; }
+        .sd-stat-card.tone-neutral::before { background: #E3A008; }
         .sd-stat-card.tone-danger::before { background: #d92d20; }
         .sd-stat-card.tone-info::before { background: #0086c9; }
         .sd-stat-card.tone-success::before { background: #12925c; }
 
         .sd-stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
         .sd-stat-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-        .tone-neutral .sd-stat-icon { background: #eef1ff; color: #3b5bfd; }
+        .tone-neutral .sd-stat-icon { background: #F5F6F8; color: #E3A008; }
         .tone-danger .sd-stat-icon { background: #fef3f2; color: #d92d20; }
         .tone-info .sd-stat-icon { background: #eaf8ff; color: #0086c9; }
         .tone-success .sd-stat-icon { background: #ecfdf3; color: #12925c; }
@@ -158,7 +158,7 @@ const Dashboard = () => {
           font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
           color: #667085; margin-bottom: 14px;
         }
-        .sd-section-label .bar { width: 3px; height: 13px; background: #3b5bfd; border-radius: 1px; }
+        .sd-section-label .bar { width: 3px; height: 13px; background: #E3A008; border-radius: 1px; }
 
         .sd-filter-card {
           background: #fff; border: 1px solid #e6e8ee; border-radius: 10px;
@@ -173,8 +173,8 @@ const Dashboard = () => {
           font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
           border: 1px solid #d0d5dd; background: #fff; color: #344054; transition: all .15s ease;
         }
-        .sd-chip:hover { border-color: #3b5bfd; color: #3b5bfd; }
-        .sd-chip.active { background: #3b5bfd; border-color: #3b5bfd; color: #fff; }
+        .sd-chip:hover { border-color: #E3A008; color: #E3A008; }
+        .sd-chip.active { background: #E3A008; border-color: #E3A008; color: #fff; }
 
         .sd-table-card { background: #fff; border: 1px solid #e6e8ee; border-radius: 10px; overflow: hidden; }
         .sd-table { width: 100%; border-collapse: collapse; }
@@ -199,7 +199,7 @@ const Dashboard = () => {
         }
         .sd-badge-danger { background: #fef3f2; color: #b42318; border-color: #fecdca; }
         .sd-badge-warning { background: #fffaeb; color: #b54708; border-color: #fedf89; }
-        .sd-badge-info { background: #eaf8ff; color: #026aa2; border-color: #b9e6fe; }
+        .sd-badge-info { background: #eaf8ff; color: #B9840A; border-color: rgba(227,160,8,0.35); }
         .sd-badge-success { background: #ecfdf3; color: #067647; border-color: #abefc6; }
         .sd-badge-neutral { background: #f2f4f7; color: #344054; border-color: #eaecf0; }
 
@@ -209,17 +209,17 @@ const Dashboard = () => {
           border: 1px solid #d0d5dd; background: #fff; color: #344054;
           padding: 6px 12px; border-radius: 6px;
         }
-        .sd-view-btn:hover { border-color: #3b5bfd; color: #3b5bfd; }
+        .sd-view-btn:hover { border-color: #E3A008; color: #E3A008; }
 
         .sd-empty { text-align: center; padding: 56px 20px; color: #98a2b3; font-size: 14px; }
         .sd-empty-btn {
           display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
-          background: #3b5bfd; border: 1px solid #3b5bfd; color: #fff;
+          background: #E3A008; border: 1px solid #E3A008; color: #fff;
           font-size: 13.5px; font-weight: 600; padding: 9px 16px; border-radius: 7px;
         }
         .sd-spinner-wrap { display: flex; justify-content: center; padding: 56px 20px; }
         .sd-spinner {
-          width: 28px; height: 28px; border: 3px solid #e6e8ee; border-top-color: #3b5bfd;
+          width: 28px; height: 28px; border: 3px solid #e6e8ee; border-top-color: #E3A008;
           border-radius: 50%; animation: sd-spin 0.7s linear infinite;
         }
         @keyframes sd-spin { to { transform: rotate(360deg); } }

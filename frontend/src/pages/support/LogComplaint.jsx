@@ -80,7 +80,7 @@ const LogComplaint = () => {
 
         /* ---------- Top strip ---------- */
         .lc-topstrip {
-          background: #071529; height: 36px; display: flex; align-items: center;
+          background: #16171B; height: 36px; display: flex; align-items: center;
           justify-content: space-between; padding: 0 40px; border-bottom: 1px solid #ffffff0f;
         }
         .lc-topstrip span { color: rgba(255,255,255,0.4); font-size: 11px; }
@@ -90,7 +90,7 @@ const LogComplaint = () => {
         }
 
         /* ---------- Top navigation ---------- */
-        .lc-navbar { background: #0B1D3A; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .lc-navbar { background: #16171B; border-bottom: 1px solid rgba(255,255,255,0.07); }
         .lc-navbar-inner {
           max-width: 1000px; margin: 0 auto; padding: 14px 40px;
           display: flex; align-items: center; justify-content: space-between;
@@ -103,21 +103,21 @@ const LogComplaint = () => {
         .lc-back:hover { color: #fff; }
         .lc-brand { display: flex; align-items: center; gap: 12px; }
         .lc-brand-mark {
-          width: 34px; height: 34px; border-radius: 8px; background: #1A56DB;
+          width: 34px; height: 34px; border-radius: 8px; background: #E3A008;
           display: flex; align-items: center; justify-content: center;
           color: #fff; flex-shrink: 0;
         }
         .lc-brand-title { color: #fff; font-weight: 700; font-size: 15px; }
         .lc-brand-sub { color: rgba(255,255,255,0.38); font-size: 10px; letter-spacing: 0.3px; }
 
-        .lc-subbar { background: #0D2952; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .lc-subbar { background: #1E2024; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .lc-subbar-inner { max-width: 1000px; margin: 0 auto; padding: 9px 40px; }
         .lc-eyebrow {
           display: flex; align-items: center; gap: 10px;
           color: rgba(255,255,255,0.5); font-size: 11.5px; font-weight: 600;
           letter-spacing: 0.12em; text-transform: uppercase;
         }
-        .lc-eyebrow-bar { width: 3px; height: 13px; background: #1A56DB; border-radius: 1px; }
+        .lc-eyebrow-bar { width: 3px; height: 13px; background: #E3A008; border-radius: 1px; }
 
         /* ---------- Page body ---------- */
         .lc-container { max-width: 1000px; margin: 0 auto; padding: 36px 40px 60px; }
@@ -134,7 +134,7 @@ const LogComplaint = () => {
           display: flex; align-items: center; gap: 10px; margin: 28px 0 16px;
         }
         .lc-section:first-child { margin-top: 0; }
-        .lc-section-bar { width: 3px; height: 15px; background: #1A56DB; border-radius: 2px; }
+        .lc-section-bar { width: 3px; height: 15px; background: #E3A008; border-radius: 2px; }
         .lc-section-title {
           font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6B7280;
         }
@@ -151,7 +151,7 @@ const LogComplaint = () => {
         }
         .lc-input::placeholder, .lc-textarea::placeholder { color: #9AA3BA; }
         .lc-input:focus, .lc-select:focus, .lc-textarea:focus {
-          outline: none; border-color: #1A56DB; box-shadow: 0 0 0 3px rgba(26,86,219,0.12); background: #fff;
+          outline: none; border-color: #E3A008; box-shadow: 0 0 0 3px rgba(227,160,8,0.12); background: #fff;
         }
         .lc-textarea { resize: vertical; min-height: 96px; font-family: 'Inter', sans-serif; }
 
@@ -163,7 +163,7 @@ const LogComplaint = () => {
 
         .lc-submit-row { margin-top: 30px; padding-top: 22px; border-top: 1px solid #E5EAF2; }
         .lc-submit-btn {
-          width: 100%; padding: 13px; background: #1A56DB; color: #fff; border: none;
+          width: 100%; padding: 13px; background: #E3A008; color: #fff; border: none;
           border-radius: 8px; font-weight: 700; font-size: 14.5px; letter-spacing: 0.2px;
           cursor: pointer; transition: opacity .15s ease;
         }

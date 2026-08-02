@@ -107,7 +107,7 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
       }
       .dm-loading-body, .dm-error-body { padding: 64px 24px; text-align: center; }
       .dm-spinner {
-        width: 30px; height: 30px; border: 3px solid #E5EAF2; border-top-color: #1A56DB;
+        width: 30px; height: 30px; border: 3px solid #E5EAF2; border-top-color: #E3A008;
         border-radius: 50%; animation: dm-spin 0.7s linear infinite; margin: 0 auto;
       }
       @keyframes dm-spin { to { transform: rotate(360deg); } }
@@ -115,7 +115,7 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
       .dm-error-text { color: #B42318; font-size: 14px; margin-bottom: 16px; }
 
       .dm-header {
-        background: linear-gradient(135deg, #0B1D3A 0%, #0D2952 60%, #0F3070 100%);
+        background: linear-gradient(135deg, #16171B 0%, #1E2024 60%, #16171B 100%);
         padding: 22px 28px; display: flex; align-items: flex-start; justify-content: space-between;
         flex-shrink: 0;
       }
@@ -125,7 +125,7 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
       }
       .dm-header-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
       .dm-id-badge {
-        background: rgba(255,255,255,0.95); color: #1A56DB; font-weight: 700; font-size: 12.5px;
+        background: rgba(255,255,255,0.95); color: #E3A008; font-weight: 700; font-size: 12.5px;
         padding: 4px 12px; border-radius: 999px;
       }
       .dm-close-btn {
@@ -144,8 +144,8 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
         color: #6B7280; cursor: pointer; font-family: inherit; position: relative; top: 1px;
         border-bottom: 2.5px solid transparent; transition: color .15s ease;
       }
-      .dm-tab:hover { color: #1A56DB; }
-      .dm-tab.active { color: #1A56DB; border-bottom-color: #1A56DB; }
+      .dm-tab:hover { color: #E3A008; }
+      .dm-tab.active { color: #E3A008; border-bottom-color: #E3A008; }
 
       .dm-body { padding: 26px 28px; overflow-y: auto; flex: 1; background: #FFFFFF; }
 
@@ -158,7 +158,7 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
         border-bottom: 1px solid #E5EAF2; font-size: 12px; font-weight: 700;
         color: #374151; letter-spacing: 0.02em;
       }
-      .dm-card-header svg { color: #1A56DB; }
+      .dm-card-header svg { color: #E3A008; }
       .dm-card-body-inner { padding: 16px; }
       .dm-field { margin-bottom: 13px; }
       .dm-field:last-child { margin-bottom: 0; }
@@ -176,8 +176,8 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
       }
       .dm-badge-danger { background: #FEF3F2; color: #B42318; border-color: #FECDCA; }
       .dm-badge-warning { background: #FFFAEB; color: #B54708; border-color: #FEDF89; }
-      .dm-badge-info { background: #EAF8FF; color: #026AA2; border-color: #B9E6FE; }
-      .dm-badge-primary { background: #EBF0FD; color: #1A56DB; border-color: #c7d7fb; }
+      .dm-badge-info { background: #EAF8FF; color: #B9840A; border-color: rgba(227,160,8,0.35); }
+      .dm-badge-primary { background: #EBF0FD; color: #E3A008; border-color: #c7d7fb; }
       .dm-badge-success { background: #F0FDF4; color: #15803D; border-color: #bbf0cc; }
       .dm-badge-neutral { background: #F1F2F5; color: #4B5563; border-color: #E5E7EB; }
 
@@ -186,10 +186,10 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
       .dm-attachments { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
       .dm-attachment-btn {
         background: #FFFFFF; border: 1.5px solid #D1D9E6; border-radius: 7px;
-        padding: 6px 12px; font-size: 12.5px; color: #1A56DB; font-weight: 600;
+        padding: 6px 12px; font-size: 12.5px; color: #E3A008; font-weight: 600;
         cursor: pointer; transition: all .15s ease;
       }
-      .dm-attachment-btn:hover { border-color: #1A56DB; background: #EBF0FD; }
+      .dm-attachment-btn:hover { border-color: #E3A008; background: #EBF0FD; }
 
       .dm-notes-text { color: #6B7280; font-size: 13px; }
 
@@ -202,8 +202,8 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
       }
       .dm-timeline-marker.dm-badge-danger { background: #B42318; }
       .dm-timeline-marker.dm-badge-warning { background: #B54708; }
-      .dm-timeline-marker.dm-badge-info { background: #026AA2; }
-      .dm-timeline-marker.dm-badge-primary { background: #1A56DB; }
+      .dm-timeline-marker.dm-badge-info { background: #B9840A; }
+      .dm-timeline-marker.dm-badge-primary { background: #E3A008; }
       .dm-timeline-marker.dm-badge-success { background: #15803D; }
       .dm-timeline-marker.dm-badge-neutral { background: #6B7280; }
       .dm-timeline-card {
@@ -224,18 +224,18 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
         font-size: 13.5px; color: #0F172A; background: #FFFFFF; font-family: 'Inter', sans-serif;
       }
       .dm-select:focus, .dm-textarea:focus {
-        outline: none; border-color: #1A56DB; box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
+        outline: none; border-color: #E3A008; box-shadow: 0 0 0 3px rgba(227,160,8,0.12);
       }
       .dm-textarea { resize: vertical; min-height: 84px; }
       .dm-update-btn {
-        background: #1A56DB; color: #fff; border: none; padding: 10px 26px; border-radius: 7px;
+        background: #E3A008; color: #fff; border: none; padding: 10px 26px; border-radius: 7px;
         font-weight: 700; font-size: 13.5px; cursor: pointer; margin-top: 6px; transition: opacity .15s ease;
       }
       .dm-update-btn:hover { opacity: 0.92; }
       .dm-update-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
       .dm-cert-card {
-        background: linear-gradient(135deg, #1A56DB 0%, #0B1D3A 100%);
+        background: linear-gradient(135deg, #E3A008 0%, #16171B 100%);
         border-radius: 9px; overflow: hidden; margin-top: 18px;
       }
       .dm-cert-header {
@@ -245,7 +245,7 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
       .dm-cert-body { padding: 18px 16px; color: rgba(255,255,255,0.92); }
       .dm-cert-text { font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
       .dm-cert-btn {
-        background: #FFFFFF; color: #1A56DB; border: none; padding: 9px 20px; border-radius: 7px;
+        background: #FFFFFF; color: #E3A008; border: none; padding: 9px 20px; border-radius: 7px;
         font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center;
         gap: 8px; transition: opacity .15s ease;
       }
@@ -261,7 +261,7 @@ const ComplaintDetailModal = ({ complaintId, onClose, onUpdate }) => {
         background: #FFFFFF; border: 1.5px solid #D1D9E6; color: #374151; padding: 9px 22px;
         border-radius: 7px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all .15s ease;
       }
-      .dm-close-footer-btn:hover { border-color: #1A56DB; color: #1A56DB; }
+      .dm-close-footer-btn:hover { border-color: #E3A008; color: #E3A008; }
 
       @media (max-width: 700px) {
         .dm-grid { grid-template-columns: 1fr; }

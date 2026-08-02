@@ -100,7 +100,7 @@ const AdminDashboard = () => {
 
         /* ---------- Top navigation ---------- */
         .iad-navbar {
-          background: #0d1526;
+          background: #16171B;
           border-bottom: 1px solid rgba(255,255,255,0.06);
         }
         .iad-navbar-inner {
@@ -116,7 +116,7 @@ const AdminDashboard = () => {
           width: 36px;
           height: 36px;
           border-radius: 8px;
-          background: #3b5bfd;
+          background: #E3A008;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -149,7 +149,7 @@ const AdminDashboard = () => {
 
         /* ---------- Sub bar (ties to landing page eyebrow style) ---------- */
         .iad-subbar {
-          background: #131c30;
+          background: #1E2024;
           border-bottom: 1px solid rgba(255,255,255,0.06);
         }
         .iad-subbar-inner {
@@ -170,7 +170,7 @@ const AdminDashboard = () => {
           letter-spacing: 0.12em;
           text-transform: uppercase;
         }
-        .iad-eyebrow-bar { width: 3px; height: 13px; background: #3b5bfd; display: inline-block; border-radius: 1px; }
+        .iad-eyebrow-bar { width: 3px; height: 13px; background: #E3A008; display: inline-block; border-radius: 1px; }
         .iad-subbar-date { color: #6b7488; font-size: 12px; }
 
         /* ---------- Page body ---------- */
@@ -209,7 +209,7 @@ const AdminDashboard = () => {
           left: 0; top: 0; bottom: 0;
           width: 3px;
         }
-        .iad-stat-card.tone-neutral::before { background: #3b5bfd; }
+        .iad-stat-card.tone-neutral::before { background: #E3A008; }
         .iad-stat-card.tone-danger::before { background: #d92d20; }
         .iad-stat-card.tone-info::before { background: #0086c9; }
         .iad-stat-card.tone-success::before { background: #12925c; }
@@ -220,7 +220,7 @@ const AdminDashboard = () => {
           border-radius: 8px;
           display: flex; align-items: center; justify-content: center;
         }
-        .tone-neutral .iad-stat-icon { background: #eef1ff; color: #3b5bfd; }
+        .tone-neutral .iad-stat-icon { background: #F5F6F8; color: #E3A008; }
         .tone-danger .iad-stat-icon { background: #fef3f2; color: #d92d20; }
         .tone-info .iad-stat-icon { background: #eaf8ff; color: #0086c9; }
         .tone-success .iad-stat-icon { background: #ecfdf3; color: #12925c; }
@@ -234,7 +234,7 @@ const AdminDashboard = () => {
           font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
           color: #667085; margin-bottom: 14px;
         }
-        .iad-section-label .bar { width: 3px; height: 13px; background: #3b5bfd; border-radius: 1px; }
+        .iad-section-label .bar { width: 3px; height: 13px; background: #E3A008; border-radius: 1px; }
 
         .iad-quick-grid {
           display: grid;
@@ -255,8 +255,8 @@ const AdminDashboard = () => {
         .iad-quick-icon {
           width: 38px; height: 38px;
           border-radius: 8px;
-          background: #eef1ff;
-          color: #3b5bfd;
+          background: #F5F6F8;
+          color: #E3A008;
           display: flex; align-items: center; justify-content: center;
           margin-bottom: 14px;
         }
@@ -278,27 +278,27 @@ const AdminDashboard = () => {
           transition: all .15s ease;
           align-self: flex-start;
         }
-        .iad-btn:hover { border-color: #3b5bfd; color: #3b5bfd; }
-        .iad-btn-primary { background: #3b5bfd; border-color: #3b5bfd; color: #fff; }
-        .iad-btn-primary:hover { background: #2f49d1; border-color: #2f49d1; color: #fff; }
+        .iad-btn:hover { border-color: #E3A008; color: #E3A008; }
+        .iad-btn-primary { background: #E3A008; border-color: #E3A008; color: #fff; }
+        .iad-btn-primary:hover { background: #B9840A; border-color: #B9840A; color: #fff; }
 
         /* Featured (certificate) card — accent via dark navy panel, not a loud gradient */
         .iad-quick-card.featured {
-          background: #0d1526;
-          border-color: #0d1526;
+          background: #16171B;
+          border-color: #16171B;
         }
         .iad-quick-card.featured .iad-quick-icon { background: rgba(255,255,255,0.1); color: #fff; }
         .iad-quick-card.featured .iad-quick-title { color: #fff; }
         .iad-quick-card.featured .iad-quick-desc { color: #aab0c2; }
-        .iad-quick-card.featured .iad-btn { background: #fff; border-color: #fff; color: #0d1526; }
-        .iad-quick-card.featured .iad-btn:hover { background: #e7e9ee; border-color: #e7e9ee; color: #0d1526; }
+        .iad-quick-card.featured .iad-btn { background: #fff; border-color: #fff; color: #16171B; }
+        .iad-quick-card.featured .iad-btn:hover { background: #e7e9ee; border-color: #e7e9ee; color: #16171B; }
         .iad-featured-tag {
           display: inline-block;
           font-size: 10.5px;
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #8fa2ff;
+          color: #F5C518;
           border: 1px solid rgba(143,162,255,0.4);
           border-radius: 999px;
           padding: 2px 9px;
@@ -316,10 +316,10 @@ const AdminDashboard = () => {
         .iad-table-title { font-size: 15.5px; font-weight: 700; color: #101828; }
         .iad-link-btn {
           display: inline-flex; align-items: center; gap: 6px;
-          font-size: 13px; font-weight: 600; color: #3b5bfd;
+          font-size: 13px; font-weight: 600; color: #E3A008;
           border: none; background: none; padding: 0;
         }
-        .iad-link-btn:hover { color: #2f49d1; }
+        .iad-link-btn:hover { color: #B9840A; }
 
         .iad-table { width: 100%; border-collapse: collapse; }
         .iad-table thead th {
@@ -356,7 +356,7 @@ const AdminDashboard = () => {
         }
         .iad-badge-danger { background: #fef3f2; color: #b42318; border-color: #fecdca; }
         .iad-badge-warning { background: #fffaeb; color: #b54708; border-color: #fedf89; }
-        .iad-badge-info { background: #eaf8ff; color: #026aa2; border-color: #b9e6fe; }
+        .iad-badge-info { background: #eaf8ff; color: #B9840A; border-color: rgba(227,160,8,0.35); }
         .iad-badge-success { background: #ecfdf3; color: #067647; border-color: #abefc6; }
         .iad-badge-neutral { background: #f2f4f7; color: #344054; border-color: #eaecf0; }
 
@@ -366,14 +366,14 @@ const AdminDashboard = () => {
           border: 1px solid #d0d5dd; background: #fff; color: #344054;
           padding: 6px 12px; border-radius: 6px;
         }
-        .iad-view-btn:hover { border-color: #3b5bfd; color: #3b5bfd; }
+        .iad-view-btn:hover { border-color: #E3A008; color: #E3A008; }
 
         .iad-empty { text-align: center; padding: 56px 20px; color: #98a2b3; font-size: 14px; }
         .iad-spinner-wrap { display: flex; justify-content: center; padding: 56px 20px; }
         .iad-spinner {
           width: 28px; height: 28px;
           border: 3px solid #e6e8ee;
-          border-top-color: #3b5bfd;
+          border-top-color: #E3A008;
           border-radius: 50%;
           animation: iad-spin 0.7s linear infinite;
         }
