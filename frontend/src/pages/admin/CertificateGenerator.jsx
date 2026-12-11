@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, FileText, Download, List,
-  CheckCircle, Settings, BarChart2, User, Cpu
+  CheckCircle, Settings, BarChart2, User, Cpu,
+  Search, ChevronLeft, ChevronRight, Maximize2, Minimize2, X
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import api from '../../services/api';
@@ -36,10 +37,19 @@ const CertificateGenerator = () => {
   const { user } = useContext(AuthContext);
   const [tab, setTab] = useState('create');
   const [loading, setLoading] = useState(false);
+  const [listLoading, setListLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [certificates, setCertificates] = useState([]);
   const [stats, setStats] = useState({ total: 0, active: 0, expired: 0, expiringSoon: 0 });
+
+  /* list workspace controls */
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [paymentFilter, setPaymentFilter] = useState('ALL');
+  const [pageSize, setPageSize] = useState(25); // 10 | 25 | 50 | 100 | 'ALL'
+  const [currentPage, setCurrentPage] = useState(1);
+  const [isExpandedView, setIsExpandedView] = useState(false);
 
   const blankForm = {
     // certificateNo is intentionally omitted — it is auto-generated
@@ -76,18 +86,129 @@ const CertificateGenerator = () => {
   const [form, setForm] = useState(blankForm);
 
   useEffect(() => {
-    if (tab === 'list') { fetchList(); fetchStats(); }
+    if (tab === 'list') {
+      fetchList();
+      fetchStats();
+    }
   }, [tab]);
 
+  // Close expanded directory on Escape key
+  useEffect(() => {
+    if (!isExpandedView) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsExpandedView(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isExpandedView]);
+
   const fetchList = async () => {
-    try { const r = await api.get('/certificates'); setCertificates(r.data.data); }
-    catch (e) { console.error(e); }
+    setListLoading(true);
+    try {
+      // Request a high limit first so paginated backends return all certificates
+      const firstRes = await api.get('/certificates', { params: { page: 1, limit: 1000 } });
+      const body = firstRes.data || {};
+      let allCerts = Array.isArray(body.data) ? body.data : [];
+
+      const totalPages =
+        body.pagination?.pages ??
+        body.pagination?.totalPages ??
+        body.totalPages ??
+        body.pages ??
+        1;
+
+      const totalCount =
+        body.pagination?.total ??
+        body.total ??
+        body.count ??
+        null;
+
+      // Fallback: if backend caps `limit` per page, fetch remaining pages automatically
+      if (totalPages > 1 && allCerts.length > 0) {
+        const seenIds = new Set(allCerts.map(c => c._id));
+        const pageLimit = allCerts.length;
+        for (let p = 2; p <= totalPages; p++) {
+          const pageRes = await api.get('/certificates', { params: { page: p, limit: pageLimit } });
+          const pageData = Array.isArray(pageRes.data?.data) ? pageRes.data.data : [];
+          const fresh = pageData.filter(c => !seenIds.has(c._id));
+          if (fresh.length === 0) break;
+          fresh.forEach(c => seenIds.add(c._id));
+          allCerts = [...allCerts, ...fresh];
+        }
+      } else if (totalCount && allCerts.length < totalCount && allCerts.length > 0) {
+        const seenIds = new Set(allCerts.map(c => c._id));
+        const pageLimit = allCerts.length;
+        let p = 2;
+        while (allCerts.length < totalCount) {
+          const pageRes = await api.get('/certificates', { params: { page: p, limit: pageLimit } });
+          const pageData = Array.isArray(pageRes.data?.data) ? pageRes.data.data : [];
+          const fresh = pageData.filter(c => !seenIds.has(c._id));
+          if (fresh.length === 0) break;
+          fresh.forEach(c => seenIds.add(c._id));
+          allCerts = [...allCerts, ...fresh];
+          p++;
+        }
+      }
+
+      setCertificates(allCerts);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setListLoading(false);
+    }
   };
 
   const fetchStats = async () => {
     try { const r = await api.get('/certificates/stats'); setStats(r.data.data); }
     catch (e) { console.error(e); }
   };
+
+  const refreshListAndStats = () => {
+    fetchList();
+    fetchStats();
+  };
+
+  /* filtering + pagination */
+  const filteredCertificates = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return certificates.filter(c => {
+      if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
+      if (paymentFilter !== 'ALL' && c.paymentStatus !== paymentFilter) return false;
+      if (!q) return true;
+      return (
+        c.certificateNo?.toLowerCase().includes(q) ||
+        c.petrolPumpName?.toLowerCase().includes(q) ||
+        c.petrolPumpAddress?.toLowerCase().includes(q) ||
+        c.contactPerson?.toLowerCase().includes(q) ||
+        c.contactNo?.toLowerCase().includes(q)
+      );
+    });
+  }, [certificates, searchQuery, statusFilter, paymentFilter]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, statusFilter, paymentFilter, pageSize]);
+
+  const effectivePageSize = pageSize === 'ALL'
+    ? Math.max(filteredCertificates.length, 1)
+    : pageSize;
+  const totalPages = Math.max(1, Math.ceil(filteredCertificates.length / effectivePageSize));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const visibleCertificates = useMemo(() => {
+    if (pageSize === 'ALL') return filteredCertificates;
+    const start = (safePage - 1) * effectivePageSize;
+    return filteredCertificates.slice(start, start + effectivePageSize);
+  }, [filteredCertificates, pageSize, safePage, effectivePageSize]);
+
+  const startRow = filteredCertificates.length === 0 ? 0 : (safePage - 1) * effectivePageSize + 1;
+  const endRow = Math.min(safePage * effectivePageSize, filteredCertificates.length);
+
+  const isBackendCapped =
+    !listLoading &&
+    stats.total > 0 &&
+    certificates.length > 0 &&
+    certificates.length < stats.total;
 
   /* field handlers */
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
@@ -175,6 +296,239 @@ const CertificateGenerator = () => {
   );
 
   const conditionOpts = ['OK', 'NOT OK', 'NA', 'Good', 'Fair', 'Poor'];
+
+  /* reusable certificates directory card (used inline and in full-screen directory space) */
+  const renderDirectoryCard = (expanded = false) => (
+    <div
+      className="card border-0 shadow-sm rounded-3 overflow-hidden d-flex flex-column"
+      style={expanded ? { height: '100%' } : undefined}
+    >
+      {/* Header */}
+      <div
+        className="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3"
+        style={{ background: NAVY }}
+      >
+        <div className="d-flex align-items-center gap-2">
+          <span className="text-white fw-bold">All Certificates</span>
+          <span
+            className="badge"
+            style={{ background: 'rgba(255,255,255,0.16)', color: 'white', fontWeight: 600 }}
+          >
+            {filteredCertificates.length}
+            {filteredCertificates.length !== certificates.length ? ` of ${certificates.length}` : ''}
+          </span>
+        </div>
+
+        <div className="d-flex align-items-center gap-2">
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-light d-flex align-items-center gap-1"
+            onClick={() => setIsExpandedView(!expanded)}
+            title={expanded ? 'Exit full space' : 'Open dedicated full-screen directory'}
+          >
+            {expanded ? <><Minimize2 size={14} /> Exit Full View</> : <><Maximize2 size={14} /> Separate Full View</>}
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-light"
+            onClick={refreshListAndStats}
+            disabled={listLoading}
+          >
+            {listLoading ? '⏳ Loading...' : '🔄 Refresh'}
+          </button>
+        </div>
+      </div>
+
+      {/* Warning if server ignores limit and still caps rows */}
+      {isBackendCapped && (
+        <div className="alert alert-warning rounded-0 mb-0 py-2 px-3 border-0 border-bottom" style={{ fontSize: 13 }}>
+          ⚠️ Loaded <strong>{certificates.length}</strong> of <strong>{stats.total}</strong> certificates.
+          Your backend <code>GET /certificates</code> endpoint is capping the response size—check its query <code>limit</code> handling.
+        </div>
+      )}
+
+      {/* Search & Filters Toolbar */}
+      <div className="bg-light border-bottom p-3">
+        <div className="row g-2 align-items-center">
+          <div className="col-md-5">
+            <div className="input-group input-group-sm">
+              <span className="input-group-text bg-white border-end-0 text-muted">
+                <Search size={14} />
+              </span>
+              <input
+                type="text"
+                className="form-control border-start-0"
+                placeholder="Search cert no., petrol pump, contact, phone..."
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary bg-white border-start-0"
+                  onClick={() => setSearchQuery('')}
+                  title="Clear search"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="col-md-2 col-4">
+            <select
+              className="form-select form-select-sm"
+              value={statusFilter}
+              onChange={e => setStatusFilter(e.target.value)}
+            >
+              <option value="ALL">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Expired">Expired</option>
+            </select>
+          </div>
+
+          <div className="col-md-2 col-4">
+            <select
+              className="form-select form-select-sm"
+              value={paymentFilter}
+              onChange={e => setPaymentFilter(e.target.value)}
+            >
+              <option value="ALL">All Payments</option>
+              <option value="PAID">PAID</option>
+              <option value="AMC">AMC</option>
+            </select>
+          </div>
+
+          <div className="col-md-3 col-4">
+            <select
+              className="form-select form-select-sm"
+              value={pageSize}
+              onChange={e => setPageSize(e.target.value === 'ALL' ? 'ALL' : Number(e.target.value))}
+            >
+              <option value={10}>10 per page</option>
+              <option value={25}>25 per page</option>
+              <option value={50}>50 per page</option>
+              <option value={100}>100 per page</option>
+              <option value="ALL">Show All ({filteredCertificates.length})</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Table */}
+      <div
+        className="table-responsive"
+        style={{
+          maxHeight: expanded ? 'calc(100vh - 230px)' : 540,
+          overflowY: 'auto',
+          flex: expanded ? 1 : undefined
+        }}
+      >
+        <table className="table table-hover mb-0" style={{ fontSize: 14 }}>
+          <thead className="bg-light" style={{ position: 'sticky', top: 0, zIndex: 2 }}>
+            <tr>
+              <th style={{ background: '#f8fafc' }}>Certificate No.</th>
+              <th style={{ background: '#f8fafc' }}>Petrol Pump</th>
+              <th style={{ background: '#f8fafc' }}>Contact</th>
+              <th style={{ background: '#f8fafc' }}>Cal. Date</th>
+              <th style={{ background: '#f8fafc' }}>Valid Till</th>
+              <th style={{ background: '#f8fafc' }}>Payment</th>
+              <th style={{ background: '#f8fafc' }}>Status</th>
+              <th style={{ background: '#f8fafc' }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {listLoading && certificates.length === 0 ? (
+              <tr>
+                <td colSpan={8} className="text-center py-5 text-muted">
+                  <span className="spinner-border spinner-border-sm me-2"></span>
+                  Loading certificates...
+                </td>
+              </tr>
+            ) : visibleCertificates.length === 0 ? (
+              <tr>
+                <td colSpan={8} className="text-center py-5 text-muted">
+                  {certificates.length === 0
+                    ? 'No certificates yet. Generate your first one!'
+                    : 'No certificates match your current search or filters.'}
+                </td>
+              </tr>
+            ) : visibleCertificates.map(c => (
+              <tr key={c._id}>
+                <td className="fw-bold" style={{ color: NAVY, whiteSpace: 'nowrap' }}>{c.certificateNo}</td>
+                <td>
+                  <div className="fw-semibold">{c.petrolPumpName}</div>
+                  <small className="text-muted">
+                    {expanded
+                      ? c.petrolPumpAddress
+                      : `${c.petrolPumpAddress?.substring(0, 28) || ''}${c.petrolPumpAddress?.length > 28 ? '…' : ''}`}
+                  </small>
+                </td>
+                <td>
+                  <div>{c.contactPerson}</div>
+                  <small className="text-muted">{c.contactNo}</small>
+                </td>
+                <td style={{ whiteSpace: 'nowrap' }}>{new Date(c.dateOfCalibration).toLocaleDateString('en-GB')}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>{new Date(c.calibrationValidTill).toLocaleDateString('en-GB')}</td>
+                <td>
+                  <span className={`badge bg-${c.paymentStatus === 'AMC' ? 'primary' : 'success'}`}>
+                    {c.paymentStatus}
+                  </span>
+                </td>
+                <td>
+                  <span className={`badge bg-${c.status === 'Active' ? 'success' : c.status === 'Expired' ? 'danger' : 'secondary'}`}>
+                    {c.status}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary d-flex align-items-center gap-1"
+                    onClick={() => downloadCert(c)}
+                  >
+                    <Download size={13} /> PDF
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination Footer */}
+      <div className="bg-light border-top px-3 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2" style={{ fontSize: 13 }}>
+        <span className="text-muted">
+          Showing <strong>{startRow}</strong>–<strong>{endRow}</strong> of <strong>{filteredCertificates.length}</strong> certificates
+        </span>
+
+        {pageSize !== 'ALL' && totalPages > 1 && (
+          <div className="d-flex align-items-center gap-1">
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary d-flex align-items-center"
+              disabled={safePage <= 1}
+              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            >
+              <ChevronLeft size={14} /> Prev
+            </button>
+
+            <span className="px-2 fw-semibold" style={{ color: NAVY }}>
+              Page {safePage} / {totalPages}
+            </span>
+
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary d-flex align-items-center"
+              disabled={safePage >= totalPages}
+              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            >
+              Next <ChevronRight size={14} />
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 
   return (
     <div style={{ minHeight: '100vh', background: '#f0f4f8', fontFamily: "'Inter', sans-serif" }}>
@@ -479,72 +833,27 @@ const CertificateGenerator = () => {
               ))}
             </div>
 
-            {/* Table */}
-            <div className="card border-0 shadow-sm rounded-3 overflow-hidden">
-              <div className="d-flex align-items-center justify-content-between p-3"
-                style={{ background: NAVY }}>
-                <span className="text-white fw-bold">All Certificates</span>
-                <button className="btn btn-sm btn-outline-light" onClick={fetchList}>🔄 Refresh</button>
-              </div>
-              <div className="table-responsive">
-                <table className="table table-hover mb-0" style={{ fontSize: 14 }}>
-                  <thead className="bg-light">
-                    <tr>
-                      <th>Certificate No.</th>
-                      <th>Petrol Pump</th>
-                      <th>Contact</th>
-                      <th>Cal. Date</th>
-                      <th>Valid Till</th>
-                      <th>Payment</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {certificates.length === 0 ? (
-                      <tr>
-                        <td colSpan={8} className="text-center py-5 text-muted">
-                          No certificates yet. Generate your first one!
-                        </td>
-                      </tr>
-                    ) : certificates.map(c => (
-                      <tr key={c._id}>
-                        <td className="fw-bold" style={{ color: NAVY }}>{c.certificateNo}</td>
-                        <td>
-                          <div className="fw-semibold">{c.petrolPumpName}</div>
-                          <small className="text-muted">{c.petrolPumpAddress?.substring(0, 28)}…</small>
-                        </td>
-                        <td>
-                          <div>{c.contactPerson}</div>
-                          <small className="text-muted">{c.contactNo}</small>
-                        </td>
-                        <td>{new Date(c.dateOfCalibration).toLocaleDateString('en-GB')}</td>
-                        <td>{new Date(c.calibrationValidTill).toLocaleDateString('en-GB')}</td>
-                        <td>
-                          <span className={`badge bg-${c.paymentStatus === 'AMC' ? 'primary' : 'success'}`}>
-                            {c.paymentStatus}
-                          </span>
-                        </td>
-                        <td>
-                          <span className={`badge bg-${c.status === 'Active' ? 'success' : c.status === 'Expired' ? 'danger' : 'secondary'}`}>
-                            {c.status}
-                          </span>
-                        </td>
-                        <td>
-                          <button className="btn btn-sm btn-primary d-flex align-items-center gap-1"
-                            onClick={() => downloadCert(c)}>
-                            <Download size={13} /> PDF
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            {renderDirectoryCard(false)}
           </div>
         )}
       </div>
+
+      {/* ══════ SEPARATE FULL-SCREEN CERTIFICATES SPACE ══════ */}
+      {tab === 'list' && isExpandedView && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1050,
+            background: '#f0f4f8',
+            padding: 16,
+            display: 'flex',
+            flexDirection: 'column'
+          }}
+        >
+          {renderDirectoryCard(true)}
+        </div>
+      )}
     </div>
   );
 };
